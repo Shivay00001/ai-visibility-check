@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Visibility Check — Does ChatGPT Recommend You? | VisionQuantech</title>
+<meta name="description" content="Free AI visibility check: 8 customer questions x ChatGPT, Gemini, Perplexity, Claude. See how often AI recommends your business, get your mention score and tailored fixes. No signup, no keys.">
+<link rel="canonical" href="https://apps.visionquantech.com/ai-visibility-check/">
+<meta property="og:title" content="AI Visibility Check — Does ChatGPT Recommend You?">
+<meta property="og:description" content="Run 8 real customer questions through 4 AIs. Get your mention score out of 32 and the fixes, ranked. Free.">
+<meta property="og:url" content="https://apps.visionquantech.com/ai-visibility-check/">
+<style>
+:root{--navy:#0D1B3E;--blue:#2B5CE6;--ink:#0f1623;--muted:#5a6b85;--line:rgba(15,22,35,.12);--bg:#f4f6fb;--good:#15803d;--warn:#b45309;--bad:#b91c1c}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+.wrap{max-width:880px;margin:0 auto;padding:28px 20px 60px}
+a{color:var(--blue)}
+header{background:var(--navy);color:#fff;margin:-28px -20px 0;padding:34px 20px 30px}
+header .wrap{padding:0}
+.eyebrow{font-size:11px;letter-spacing:.14em;color:#8fb3ff;font-weight:700}
+h1{font-size:2rem;line-height:1.15;margin:10px 0 8px;letter-spacing:-.02em}
+.sub{color:#c7d3ea;max-width:640px;margin:0}
+.sub b{color:#fff}
+.steps{display:flex;gap:8px;margin:22px 0 4px;flex-wrap:wrap}
+.step-pill{flex:1;min-width:120px;text-align:center;padding:9px 6px;border-radius:9px;background:#fff;border:1px solid var(--line);font-size:.85rem;font-weight:600;color:var(--muted)}
+.step-pill.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.step-pill.done{background:#dcfce7;color:var(--good);border-color:#bbf7d0}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin:18px 0}
+label{display:block;font-weight:600;font-size:.92rem;margin:14px 0 6px}
+input[type=text],select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;font:inherit;font-size:.95rem;background:#fff}
+textarea{min-height:44px;resize:vertical}
+.hint{font-size:.85rem;color:var(--muted);margin-top:5px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+.btn{display:inline-block;background:var(--blue);color:#fff!important;border:0;font-weight:600;font-size:1rem;padding:13px 26px;border-radius:10px;cursor:pointer;text-decoration:none}
+.btn:disabled{background:#94a3b8;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--blue)!important;border:1px solid var(--blue);padding:9px 16px;font-size:.92rem}
+.btn.navy{background:var(--navy)}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+#status{margin-top:14px;font-size:.95rem;color:var(--muted);min-height:1.4em}
+#status.err{color:var(--bad)}
+.hidden{display:none!important}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tab{padding:9px 16px;border-radius:20px;border:1px solid var(--blue);background:#fff;color:var(--blue);font-weight:600;cursor:pointer;font-size:.92rem}
+.tab.on{background:var(--blue);color:#fff}
+.promptbox{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:14px;white-space:pre-wrap;font-size:.92rem;margin:10px 0}
+.ans{border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px 0}
+.ans .q{font-weight:600;font-size:.92rem}
+.ans textarea{min-height:64px;margin-top:8px}
+.badge{display:inline-block;padding:2px 10px;border-radius:20px;font-size:.78rem;font-weight:700;margin-left:8px}
+.badge.yes{background:#dcfce7;color:var(--good)}
+.badge.no{background:#fee2e2;color:var(--bad)}
+.badge.empty{background:#f1f5f9;color:var(--muted)}
+.toggle{font-size:.82rem;color:var(--muted);cursor:pointer;background:none;border:0;padding:0;text-decoration:underline}
+.score-wrap{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.ring{width:150px;height:150px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;background:conic-gradient(var(--blue) calc(var(--p)*1%),#e2e8f0 0)}
+.ring-in{width:118px;height:118px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring b{font-size:2rem;line-height:1}
+.ring span{font-size:.72rem;color:var(--muted);letter-spacing:.06em}
+.tier{font-size:1.3rem;font-weight:700}
+.tier.invisible{color:var(--bad)}.tier.partial{color:var(--warn)}.tier.visible{color:var(--blue)}.tier.dominant{color:var(--good)}
+.bar-row{display:grid;grid-template-columns:110px 1fr 44px;gap:10px;align-items:center;margin:8px 0;font-size:.92rem}
+.bar{height:12px;background:#e2e8f0;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.78rem;letter-spacing:.06em;color:var(--muted)}
+ol.fix{margin:6px 0 0;padding-left:20px}
+ol.fix li{margin:10px 0}
+ol.fix b{display:block}
+.offer{background:var(--navy);color:#fff;border-radius:14px;padding:22px;margin:18px 0}
+.offer b{color:#8fb3ff}
+footer{margin-top:34px;font-size:.85rem;color:var(--muted)}
+.note{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:12px 14px;font-size:.9rem;margin:14px 0}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">VISIONQUANTECH &middot; FREE TOOL</div>
+<h1>Does ChatGPT recommend you?</h1>
+<p class="sub">Run the <b>8 questions your customers ask AI</b> through ChatGPT, Gemini, Perplexity and Claude. Get your <b>mention score out of 32</b> and the fixes, ranked. Free, no signup, no keys.</p>
+</div></header>
+<div class="wrap">
+
+<div class="steps">
+<div class="step-pill on" id="pill1">1 &middot; Your business</div>
+<div class="step-pill" id="pill2">2 &middot; 8 questions</div>
+<div class="step-pill" id="pill3">3 &middot; Run the check</div>
+<div class="step-pill" id="pill4">4 &middot; Score &amp; fixes</div>
+</div>
+
+<div class="note"><b>Honest note:</b> this tool does not query the AIs itself &mdash; no tool can without their keys. It builds your 8 questions, gives you the copy-paste prompt for each AI, and scores the real answers you paste back. That is the real check. (Our <a href="https://apps.visionquantech.com/ai-visibility-tracker/">VisiRank tracker</a> simulates answers instead &mdash; different tool, same goal.)</div>
+
+<!-- STEP 1 -->
+<section class="card" id="step1">
+<h2 style="margin-top:0">Step 1 &mdash; Your business</h2>
+<label for="biz">Business name</label>
+<input type="text" id="biz" placeholder="e.g. Sweet Smile Dental Clinic" autocomplete="off">
+<label for="niche">What kind of business?</label>
+<select id="niche">
+<option value="dental">Dental clinic</option>
+<option value="gym">Gym / fitness</option>
+<option value="restaurant">Restaurant</option>
+<option value="salon">Salon / spa</option>
+<option value="real-estate">Real estate agent</option>
+<option value="clinic">Clinic / physiotherapy</option>
+<option value="ecommerce">Online store / ecommerce</option>
+<option value="other">Other local business</option>
+</select>
+<div class="row">
+<div><label for="city">City</label><input type="text" id="city" placeholder="e.g. Coventry" autocomplete="off"></div>
+<div><label for="country">Country</label><input type="text" id="country" placeholder="e.g. UK" autocomplete="off"></div>
+</div>
+<p class="hint">Your details never leave this page &mdash; everything is scored in your browser.</p>
+<div class="btnrow"><button class="btn" id="toStep2">Generate my 8 questions &rarr;</button></div>
+<div id="status"></div>
+</section>
+
+<!-- STEP 2 -->
+<section class="card hidden" id="step2">
+<h2 style="margin-top:0">Step 2 &mdash; Your 8 customer questions</h2>
+<p class="hint">These are the questions customers ask AI when they need a business like yours. Edit any of them &mdash; keep them as a customer would actually ask.</p>
+<div id="qlist"></div>
+<div class="btnrow">
+<button class="btn ghost" id="back1">&larr; Back</button>
+<button class="btn" id="toStep3">Start the check &rarr;</button>
+<button class="btn ghost" id="regenQ">Regenerate</button>
+</div>
+</section>
+
+<!-- STEP 3 -->
+<section class="card hidden" id="step3">
+<h2 style="margin-top:0">Step 3 &mdash; Run the check</h2>
+<p class="hint">For each AI: copy the prompt, paste it into that AI, then paste each answer back here. The mention badge updates automatically &mdash; tap it if the auto-detect gets one wrong.</p>
+<div class="tabs" id="aiTabs"></div>
+<div id="aiPanel"></div>
+<div class="btnrow">
+<button class="btn ghost" id="back2">&larr; Back</button>
+<button class="btn navy" id="toStep4">See my score &rarr;</button>
+<span class="hint" id="progressHint"></span>
+</div>
+</section>
+
+<!-- STEP 4 -->
+<section class="card hidden" id="step4">
+<h2 style="margin-top:0">Step 4 &mdash; Your visibility score</h2>
+<div class="score-wrap">
+<div class="ring" id="ring"><div class="ring-in"><b id="scoreBig">0/32</b><span>MENTIONS</span></div></div>
+<div style="flex:1;min-width:240px">
+<div class="tier invisible" id="tierLabel">Invisible</div>
+<p id="tierBlurb" style="margin:6px 0 0"></p>
+</div>
+</div>
+<h3>Per AI</h3>
+<div id="perAI"></div>
+<h3>What the AIs cited</h3>
+<div id="sources"></div>
+<h3>Your fixes, ranked</h3>
+<ol class="fix" id="fixes"></ol>
+<div class="btnrow">
+<button class="btn" id="copySummary">Copy my report</button>
+<button class="btn ghost" id="downloadSummary">Download report (.txt)</button>
+<button class="btn ghost" id="rerun">Run again</button>
+</div>
+</section>
+
+<div class="offer">
+<b>Free, yours to keep either way:</b> a business checkup, competitor analysis and optimization plan for your business &mdash; including exactly how many customers you are losing to AI answers that never mention you, and what your rivals do to show up. <b>One a day.</b> Reply to VisionQuantech if you want yours.
+</div>
+
+<footer>Built by VisionQuantech &middot; Free tool, no signup &middot; Your business details and pasted answers stay in your browser (localStorage) and are never sent anywhere. Mention detection is automatic but editable &mdash; you are the final judge.</footer>
+</div>
+
+<script src="logic.js"></script>
+<script>
+(function(){
+"use strict";
+var L = window.AIVisibilityCheck;
+var $ = function(id){ return document.getElementById(id); };
+var state = { biz:"", niche:"dental", city:"", country:"", questions:[], answers:{}, overrides:{} };
+try { var saved = JSON.parse(localStorage.getItem("avc-state") || "null"); if (saved) state = saved; } catch(e){}
+L.AIS.forEach(function(ai){ if(!state.answers[ai]) state.answers[ai]=["","","","","","","",""]; });
+function save(){ try{ localStorage.setItem("avc-state", JSON.stringify(state)); }catch(e){} }
+var currentAI = "ChatGPT", currentStep = 1;
+
+function setStep(n){
+  currentStep = n;
+  [1,2,3,4].forEach(function(i){
+    $("step"+i).classList.toggle("hidden", i!==n);
+    var p = $("pill"+i);
+    p.classList.toggle("on", i===n);
+    p.classList.toggle("done", i<n);
+  });
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function renderQuestions(){
+  var box = $("qlist"); box.innerHTML = "";
+  state.questions.forEach(function(q,i){
+    var lab = document.createElement("label"); lab.textContent = "Question " + (i+1);
+    var ta = document.createElement("textarea"); ta.value = q; ta.dataset.i = i;
+    ta.addEventListener("input", function(){ state.questions[+ta.dataset.i] = ta.value; save(); });
+    box.appendChild(lab); box.appendChild(ta);
+  });
+}
+
+function badgeFor(ai,i){
+  var a = (state.answers[ai]||[])[i] || "";
+  var key = ai+":"+i, auto = L.mentionsBusiness(a, state.biz);
+  var hit = (key in state.overrides) ? !!state.overrides[key] : auto;
+  if(!a.trim()) return '<span class="badge empty">no answer yet</span>';
+  return hit ? '<span class="badge yes">mentioned &#10003;</span>' : '<span class="badge no">not mentioned</span>';
+}
+
+function renderRunner(){
+  var tabs = $("aiTabs"); tabs.innerHTML = "";
+  L.AIS.forEach(function(ai){
+    var b = document.createElement("button");
+    b.className = "tab" + (ai===currentAI ? " on" : "");
+    var n = (state.answers[ai]||[]).filter(function(a){return a.trim();}).length;
+    b.textContent = ai + " (" + n + "/8)";
+    b.addEventListener("click", function(){ currentAI = ai; renderRunner(); });
+    tabs.appendChild(b);
+  });
+  var panel = $("aiPanel"); panel.innerHTML = "";
+  var h = document.createElement("h3"); h.textContent = "1. Copy this prompt into " + currentAI;
+  panel.appendChild(h);
+  var pre = document.createElement("div"); pre.className = "promptbox";
+  pre.textContent = L.buildCopyPrompt(state.questions, state.niche, state.city);
+  panel.appendChild(pre);
+  var copyBtn = document.createElement("button"); copyBtn.className = "btn ghost"; copyBtn.textContent = "Copy prompt for " + currentAI;
+  copyBtn.addEventListener("click", function(){ copyText(pre.textContent, copyBtn); });
+  panel.appendChild(copyBtn);
+  var h2 = document.createElement("h3"); h2.textContent = "2. Paste each answer back";
+  panel.appendChild(h2);
+  state.questions.forEach(function(q,i){
+    var div = document.createElement("div"); div.className = "ans";
+    var qd = document.createElement("div"); qd.className = "q";
+    qd.innerHTML = "Q" + (i+1) + ": " + escapeHtml(q) + " " + badgeFor(currentAI,i);
+    var ta = document.createElement("textarea");
+    ta.value = (state.answers[currentAI]||[])[i] || "";
+    ta.placeholder = "Paste " + currentAI + "'s answer to this question here...";
+    ta.addEventListener("input", function(){
+      state.answers[currentAI][i] = ta.value; save();
+      qd.innerHTML = "Q" + (i+1) + ": " + escapeHtml(q) + " " + badgeFor(currentAI,i);
+      updateProgress();
+    });
+    var tg = document.createElement("button"); tg.className = "toggle";
+    tg.textContent = "toggle mention manually";
+    tg.addEventListener("click", function(){
+      var key = currentAI+":"+i;
+      var auto = L.mentionsBusiness((state.answers[currentAI]||[])[i]||"", state.biz);
+      var cur = (key in state.overrides) ? !!state.overrides[key] : auto;
+      state.overrides[key] = !cur; save();
+      qd.innerHTML = "Q" + (i+1) + ": " + escapeHtml(q) + " " + badgeFor(currentAI,i);
+    });
+    div.appendChild(qd); div.appendChild(ta); div.appendChild(tg);
+    panel.appendChild(div);
+  });
+  updateProgress();
+}
+function updateProgress(){
+  var total = 0; L.AIS.forEach(function(ai){ total += (state.answers[ai]||[]).filter(function(a){return a.trim();}).length; });
+  $("progressHint").textContent = total + " / 32 answers pasted";
+}
+function escapeHtml(s){ return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function copyText(t, btn){
+  function done(){ if(btn){ var o=btn.textContent; btn.textContent="Copied!"; setTimeout(function(){btn.textContent=o;},1500);} }
+  if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).then(done, function(){ fallbackCopy(t); done(); }); }
+  else { fallbackCopy(t); done(); }
+}
+function fallbackCopy(t){ var ta=document.createElement("textarea"); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");}catch(e){} document.body.removeChild(ta); }
+
+function renderResults(){
+  var res = L.scoreAnswers(state.answers, state.biz, state.overrides);
+  var sources = L.extractSources(state.answers);
+  var fixes = L.buildFixes({ total: res.total, tier: res.tier, perAI: res.perAI, sources: sources, biz: state.biz, city: state.city });
+  $("scoreBig").textContent = res.total + "/32";
+  $("ring").style.setProperty("--p", Math.round(res.total/32*100));
+  var tl = $("tierLabel");
+  tl.textContent = res.tier.label; tl.className = "tier " + res.tier.key;
+  $("tierBlurb").textContent = res.tier.blurb + " (" + res.answered + " of 32 answers pasted.)";
+  var per = $("perAI"); per.innerHTML = "";
+  L.AIS.forEach(function(ai){
+    var row = document.createElement("div"); row.className = "bar-row";
+    row.innerHTML = "<span>"+ai+"</span><div class='bar'><i style='width:"+Math.round((res.perAI[ai]||0)/8*100)+"%'></i></div><b>"+(res.perAI[ai]||0)+"/8</b>";
+    per.appendChild(row);
+  });
+  var so = $("sources");
+  so.innerHTML = sources.length ? "" : "<p class='hint'>No recognisable sources in the pasted answers yet.</p>";
+  if (sources.length){
+    var tb = document.createElement("table");
+    tb.innerHTML = "<tr><th>Source cited by the AIs</th><th>Answers</th></tr>" +
+      sources.map(function(s){ return "<tr><td>"+escapeHtml(s.source)+"</td><td>"+s.count+"</td></tr>"; }).join("");
+    so.appendChild(tb);
+  }
+  var fx = $("fixes"); fx.innerHTML = "";
+  fixes.forEach(function(f){
+    var li = document.createElement("li");
+    li.innerHTML = "<b>"+escapeHtml(f.title)+"</b>" + escapeHtml(f.detail) + "<br><span class='hint'>Why: " + escapeHtml(f.why) + "</span>";
+    fx.appendChild(li);
+  });
+  return { res: res, sources: sources, fixes: fixes };
+}
+function summaryText(){
+  var r = renderResults();
+  var lines = ["AI VISIBILITY CHECK — " + (state.biz||"Your business") + " (" + (state.city||"") + ")",
+    "Score: " + r.res.total + "/32 — " + r.res.tier.label,
+    "Per AI: " + L.AIS.map(function(ai){ return ai + " " + (r.res.perAI[ai]||0) + "/8"; }).join(", "),
+    "",
+    "Sources cited: " + (r.sources.map(function(s){ return s.source + " (" + s.count + ")"; }).join(", ") || "none"),
+    "",
+    "Fixes, ranked:"];
+  r.fixes.forEach(function(f){ lines.push(f.rank + ". " + f.title + " — " + f.detail); });
+  lines.push("", L.FREE_OFFER, "", "Checked with AI Visibility Check by VisionQuantech — https://apps.visionquantech.com/ai-visibility-check/");
+  return lines.join("\n");
+}
+
+$("toStep2").addEventListener("click", function(){
+  state.biz = $("biz").value.trim(); state.niche = $("niche").value;
+  state.city = $("city").value.trim(); state.country = $("country").value.trim();
+  if (!state.biz){ $("status").textContent = "Please enter your business name first."; $("status").className = "err"; return; }
+  if (!state.city){ $("status").textContent = "Please enter your city (or country for online stores)."; $("status").className = "err"; return; }
+  $("status").textContent = ""; $("status").className = "";
+  state.questions = L.generateQuestions(state.niche, state.biz, state.city, state.country);
+  save(); renderQuestions(); setStep(2);
+});
+$("regenQ").addEventListener("click", function(){
+  state.questions = L.generateQuestions(state.niche, state.biz, state.city, state.country);
+  save(); renderQuestions();
+});
+$("back1").addEventListener("click", function(){ setStep(1); });
+$("toStep3").addEventListener("click", function(){ renderRunner(); setStep(3); });
+$("back2").addEventListener("click", function(){ setStep(2); });
+$("toStep4").addEventListener("click", function(){ renderResults(); setStep(4); });
+$("rerun").addEventListener("click", function(){ renderRunner(); setStep(3); });
+$("copySummary").addEventListener("click", function(){ copyText(summaryText(), $("copySummary")); });
+$("downloadSummary").addEventListener("click", function(){
+  var blob = new Blob([summaryText()], {type:"text/plain"});
+  var a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+  a.download = "ai-visibility-check-" + (state.biz||"report").toLowerCase().replace(/[^a-z0-9]+/g,"-") + ".txt";
+  a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+});
+
+// restore form + jump to furthest completed step
+$("biz").value = state.biz || ""; $("niche").value = state.niche || "dental";
+$("city").value = state.city || ""; $("country").value = state.country || "";
+if (state.questions && state.questions.length === 8){ renderQuestions(); }
+if (state.biz && state.questions.length === 8){ setStep(2); }
+})();
+</script>
+</body>
+</html>
