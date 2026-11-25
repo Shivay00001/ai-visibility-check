@@ -40,7 +40,9 @@ check("hub card present", "ai-visibility-check" in hub)
 sm, scode = curl(BASE + "/sitemap.xml")
 check("sitemap 200", scode == 200)
 check("sitemap entry present", "ai-visibility-check" in sm)
-check("no external fetch targets in page", body.count("https://") <= 3)
+import re
+external = [u for u in re.findall(r"https://[^\"' >]+", body) if "visionquantech.com" not in u]
+check("no external (non-VQ) fetch targets in page", external == [])
 
 fails = [n for n, ok in checks if not ok]
 print(f"LIVE: {len(checks) - len(fails)}/{len(checks)} passed")
